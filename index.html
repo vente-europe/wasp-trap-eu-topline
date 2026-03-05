@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasp Traps — EU Markets (Lure Segment)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1f5f9;color:#1e293b;font-size:13px}
+header{background:#0f2942;color:#fff;padding:18px 32px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.1rem;font-weight:700;letter-spacing:.01em}
+header span{font-size:.75rem;color:#94a3b8}
+.main{max-width:1100px;margin:0 auto;padding:28px 24px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.kpi-v{font-size:1.25rem;font-weight:700;color:#0f2942;line-height:1.2}
+.kpi-l{font-size:.68rem;color:#64748b;margin-top:5px;text-transform:uppercase;letter-spacing:.05em}
+.charts-row{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:24px}
+.card{background:#fff;border-radius:8px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card h3{font-size:.83rem;font-weight:600;color:#475569;margin-bottom:16px}
+.chart-wrap{position:relative;height:300px}
+table{width:100%;border-collapse:collapse}
+th{background:#f8fafc;text-align:left;padding:8px 10px;font-weight:600;color:#475569;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #e2e8f0}
+td{padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:.82rem}
+tr:hover td{background:#f8fafc}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;flex-shrink:0}
+.note{font-size:.7rem;color:#64748b;margin-top:18px;padding:10px 13px;background:#f8fafc;border-radius:6px;border-left:2px solid #cbd5e1;line-height:1.6}
+.total-row td{font-weight:700;color:#0f2942;background:#f8fafc;border-top:2px solid #e2e8f0}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Wasp Traps &mdash; EU Markets &nbsp;(Lure Segment Only)</h1>
+  <span>Data: Last 30 Days (Mar 2026)</span>
+</header>
+
+<div class="main">
+
+  <!-- KPI Row -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-v">&euro;1.29M</div>
+      <div class="kpi-l">Total 12M Revenue (all markets)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-v">79,065</div>
+      <div class="kpi-l">Total 12M Units Sold</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-v">6 Markets</div>
+      <div class="kpi-l">FR &bull; DE &bull; UK &bull; ES &bull; IT &bull; NL</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-row">
+    <div class="card">
+      <h3>Revenue by Marketplace &mdash; 12M (&euro;)</h3>
+      <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Unit Share by Marketplace &mdash; 12M</h3>
+      <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Marketplace Table -->
+  <div class="card">
+    <h3>Lure Segment by Marketplace &mdash; 12M</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Marketplace</th>
+          <th>Currency</th>
+          <th style="text-align:right">Lure ASINs</th>
+          <th style="text-align:right">12M Units (est.)</th>
+          <th style="text-align:right">12M Revenue &euro;</th>
+          <th style="text-align:right">Share</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot" style="background:#0891b2"></span>&#x1F1EB;&#x1F1F7; France (FR)</td>
+          <td>EUR</td>
+          <td class="num">11</td>
+          <td class="num">34,104</td>
+          <td class="num">&euro;526,800</td>
+          <td class="num">40.9%</td>
+        </tr>
+        <tr>
+          <td><span class="dot" style="background:#2563eb"></span>&#x1F1E9;&#x1F1EA; Germany (DE)</td>
+          <td>EUR</td>
+          <td class="num">18</td>
+          <td class="num">24,927</td>
+          <td class="num">&euro;371,700</td>
+          <td class="num">28.9%</td>
+        </tr>
+        <tr>
+          <td><span class="dot" style="background:#dc2626"></span>&#x1F1EC;&#x1F1E7; United Kingdom (UK)</td>
+          <td>GBP &rarr; EUR</td>
+          <td class="num">12</td>
+          <td class="num">12,369</td>
+          <td class="num">&euro;264,600</td>
+          <td class="num">20.6%</td>
+        </tr>
+        <tr>
+          <td><span class="dot" style="background:#d97706"></span>&#x1F1EA;&#x1F1F8; Spain (ES)</td>
+          <td>EUR</td>
+          <td class="num">7</td>
+          <td class="num">2,961</td>
+          <td class="num">&euro;53,300</td>
+          <td class="num">4.1%</td>
+        </tr>
+        <tr>
+          <td><span class="dot" style="background:#7c3aed"></span>&#x1F1EE;&#x1F1F9; Italy (IT)</td>
+          <td>EUR</td>
+          <td class="num">7</td>
+          <td class="num">3,171</td>
+          <td class="num">&euro;47,100</td>
+          <td class="num">3.7%</td>
+        </tr>
+        <tr>
+          <td><span class="dot" style="background:#ea580c"></span>&#x1F1F3;&#x1F1F1; Netherlands (NL)</td>
+          <td>EUR</td>
+          <td class="num">6</td>
+          <td class="num">1,533</td>
+          <td class="num">&euro;22,400</td>
+          <td class="num">1.7%</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="3"><strong>Total (Lure)</strong></td>
+          <td class="num">79,065</td>
+          <td class="num">&euro;1,285,900</td>
+          <td class="num">100%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Top Brands Table -->
+  <div class="card">
+    <h3>Top Brands &mdash; Lure Segment (12M units, all markets combined)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th style="text-align:right">12M Units</th>
+          <th style="text-align:right">Markets Present</th>
+          <th>Key Markets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#2563eb"></span>Compo</td><td class="num">20,895</td><td class="num">1</td><td>DE</td></tr>
+        <tr><td><span class="dot" style="background:#0891b2"></span>BSI</td><td class="num">19,971</td><td class="num">5</td><td>FR, IT, ES, NL, DE</td></tr>
+        <tr><td><span class="dot" style="background:#dc2626"></span>K.PRO</td><td class="num">5,817</td><td class="num">1</td><td>FR</td></tr>
+        <tr><td><span class="dot" style="background:#d97706"></span>MES COURSES EN VRAC</td><td class="num">4,137</td><td class="num">1</td><td>FR</td></tr>
+        <tr><td><span class="dot" style="background:#7c3aed"></span>Karlsten</td><td class="num">3,843</td><td class="num">1</td><td>UK</td></tr>
+        <tr><td><span class="dot" style="background:#ea580c"></span>Zero In</td><td class="num">3,402</td><td class="num">1</td><td>UK</td></tr>
+        <tr><td><span class="dot" style="background:#0d9488"></span>ASPECTEK</td><td class="num">1,785</td><td class="num">2</td><td>UK, IT</td></tr>
+        <tr><td><span class="dot" style="background:#be185d"></span>Red Top Fly Traps</td><td class="num">1,659</td><td class="num">1</td><td>UK</td></tr>
+        <tr><td><span class="dot" style="background:#16a34a"></span>Barri&egrave;re &agrave; Insectes</td><td class="num">1,554</td><td class="num">1</td><td>FR</td></tr>
+        <tr><td><span class="dot" style="background:#94a3b8"></span>Super Ninja</td><td class="num">1,491</td><td class="num">1</td><td>NL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Segment filter:</strong> Only ASINs with Segment = "Lure" are included. Non-lure wasp traps (physical/mechanical) excluded. &nbsp;&nbsp;
+    <strong>Data source:</strong> Helium 10 X-Ray &mdash; 30-day snapshot exported Mar 2026. &nbsp;&nbsp;
+    <strong>Methodology:</strong>
+    Seasonal multiplier: Jan&ndash;May and Sep&ndash;Dec use 30-day data as monthly baseline; Jun&ndash;Aug assumed 4&times; higher (peak wasp season).
+    Total multiplier = 5 + (3 &times; 4) + 4 = <strong>21 months</strong>.
+    <strong>FX rate (ECB, Mar 2026):</strong> GBP &rarr; EUR 1.195.
+    Revenue = &Sigma;(ASIN Sales &times; Price) per marketplace, projected &times; 21.
+  </div>
+
+</div>
+
+<script>
+Chart.register(ChartDataLabels);
+
+const LABELS  = ['FR','DE','UK','ES','IT','NL'];
+const REVENUE = [526800, 371700, 264600, 53300, 47100, 22400];
+const UNITS   = [34104, 24927, 12369, 2961, 3171, 1533];
+const COLORS  = ['#0891b2','#2563eb','#dc2626','#d97706','#7c3aed','#ea580c'];
+
+// Bar chart — Revenue
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: LABELS,
+    datasets: [{
+      data: REVENUE,
+      backgroundColor: COLORS,
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          font: { size: 11 }, padding: 10, boxWidth: 12, boxHeight: 12,
+          generateLabels: chart => {
+            const total = REVENUE.reduce((a,b)=>a+b,0);
+            return LABELS.map((l, i) => ({
+              text: l + '  ' + (REVENUE[i] / total * 100).toFixed(1) + '%',
+              fillStyle: COLORS[i], strokeStyle: COLORS[i], lineWidth: 0
+            }));
+          }
+        }
+      },
+      datalabels: {
+        anchor: 'end', align: 'top', color: '#334155',
+        font: { size: 10, weight: '600' },
+        formatter: v => '€' + (v >= 1000 ? (v/1000).toFixed(0) + 'k' : v)
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true, grid: { color: '#f1f5f9' },
+        ticks: { font: { size: 10 }, callback: v => '€' + (v/1000) + 'k' }
+      },
+      x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+    }
+  }
+});
+
+// Pie chart — Unit Share
+new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: LABELS,
+    datasets: [{ data: UNITS, backgroundColor: COLORS, borderWidth: 2 }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          font: { size: 11 }, padding: 10, boxWidth: 12, boxHeight: 12,
+          generateLabels: chart => {
+            const total = UNITS.reduce((a,b)=>a+b,0);
+            return LABELS.map((l, i) => ({
+              text: l + '  ' + (UNITS[i]/total*100).toFixed(1) + '%',
+              fillStyle: COLORS[i], strokeStyle: COLORS[i], lineWidth: 0
+            }));
+          }
+        }
+      },
+      datalabels: {
+        color: '#fff', font: { weight: 'bold', size: 11 },
+        formatter: (v, ctx) => {
+          const total = ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+          const pct = (v / total * 100).toFixed(1);
+          return pct > 3 ? pct + '%' : '';
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
